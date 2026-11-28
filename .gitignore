@@ -1,0 +1,11 @@
+__pycache__/
+.ruff_cache/
+*.py[cod]
+.venv/
+.vscode/*
+!.vscode/tasks.json
+# HAR captures may contain credentials, cookies, and session tokens.
+*.har
+# Données runtime de Home Assistant (contiennent vos identifiants !)
+config/*
+!config/configuration.yaml

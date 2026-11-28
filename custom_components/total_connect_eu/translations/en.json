@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Total Connect 2.0E",
+        "description": "Portal credentials. The code is optional: Home Assistant will ask for it to disarm (the portal does not require one).",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "alarm_code": "Disarm code (Home Assistant)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Credentials rejected by the portal",
+      "cannot_connect": "Cannot connect to the portal"
+    },
+    "abort": {
+      "already_configured": "Account already configured",
+      "reauth_successful": "Reauthentication successful"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_event": { "name": "Last event" }
+    }
+  }
+}

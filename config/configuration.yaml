@@ -1,0 +1,7 @@
+# Configuration minimale de développement
+default_config:
+
+logger:
+  default: info
+  logs:
+    custom_components.total_connect_eu: debug

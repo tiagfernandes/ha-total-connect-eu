@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")/.."
+# Bibliothèques système optionnelles utilisées par default_config (échec toléré)
+sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libturbojpeg0 libpcap-dev || true
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt

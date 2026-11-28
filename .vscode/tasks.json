@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lancer Home Assistant",
+      "type": "shell",
+      "command": "scripts/develop",
+      "problemMatcher": []
+    }
+  ]
+}

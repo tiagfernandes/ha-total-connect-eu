@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Total Connect 2.0E",
+        "description": "Identifiants du portail tc20e.total-connect.eu. Le code est facultatif : il sera demandé dans Home Assistant pour désarmer (le portail n'en exige pas).",
+        "data": {
+          "username": "Identifiant",
+          "password": "Mot de passe",
+          "alarm_code": "Code de désarmement (Home Assistant)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnexion",
+        "data": { "password": "Mot de passe" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Identifiants refusés par le portail",
+      "cannot_connect": "Connexion au portail impossible"
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré",
+      "reauth_successful": "Reconnexion réussie"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_event": { "name": "Dernier événement" }
+    }
+  }
+}
