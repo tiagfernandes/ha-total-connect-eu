@@ -21,6 +21,9 @@ puis télécharger, redémarrer Home Assistant et ajouter l'intégration « Tota
 API non documentée : un changement du portail peut casser l'intégration. Utilisation à vos risques ;
 vérifiez les conditions d'utilisation du service. Ne publiez jamais vos identifiants.
 
+## Licence
+Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](./LICENSE).
+
 ## Développement
 Ouvrir le dossier dans VS Code > « Reopen in Container », puis exécuter `scripts/develop`
 et ouvrir http://localhost:8123.
