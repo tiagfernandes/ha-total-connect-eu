@@ -13,9 +13,16 @@ L'intégration a été testée avec une alarme **Le Sucre** fournie par **Nexhom
 
 Voir la [page de confidentialité HSG-Domonial](https://tc20e.total-connect.eu/applicationservice/domoweb/resource/HSG-Domonial/privacy).
 
-## Installation via HACS
-HACS > menu ⋮ > Dépôts personnalisés > `https://github.com/tiagfernandes/ha-total-connect-eu` (catégorie *Intégration*),
-puis télécharger, redémarrer Home Assistant et ajouter l'intégration « Total Connect 2.0E ».
+## Installation via le Marketplace
+Cliquez sur le bouton pour ouvrir directement le dépôt GitHub dans le Marketplace de Home Assistant, puis ajoutez et installez l'intégration :
+
+[![Ouvrir le dépôt dans le Marketplace Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tiagfernandes&repository=ha-total-connect-eu&category=integration)
+
+Redémarrez Home Assistant après l'installation.
+
+Après le redémarrage, cliquez sur ce bouton pour ajouter l'intégration « Total Connect 2.0E » :
+
+[![Ajouter l'intégration à Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=total_connect_eu)
 
 ## Avertissements
 API non documentée : un changement du portail peut casser l'intégration. Utilisation à vos risques ;
