@@ -169,7 +169,7 @@ class TC20EClient:
                     )
                     raise TC20EAuthError("Jeton de session absent de /go/home")
                 self._session_token = match.group(1)
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (aiohttp.ClientError, TimeoutError) as err:
             raise TC20EError(f"Connexion au portail impossible : {err}") from err
         self._logged_in = True
         _LOGGER.debug("Connexion au portail Total Connect 2.0E réussie")
@@ -201,7 +201,7 @@ class TC20EClient:
                     redirect_statuses,
                 )
                 self._portal_session_started = False
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (aiohttp.ClientError, TimeoutError) as err:
             raise TC20EError(f"Déconnexion du portail impossible : {err}") from err
         finally:
             self._logged_in = False
@@ -234,7 +234,7 @@ class TC20EClient:
         """
         url = f"{BASE_URL}{path}"
         async with self._lock:
-            for _attempt in (1, 2):
+            for _ in (1, 2):
                 if not self._logged_in:
                     await self.async_login()
                 if self._session_token is None:
@@ -285,7 +285,7 @@ class TC20EClient:
                         data = await resp.json(content_type=None)
                 except ValueError:
                     raise TC20EError(f"Réponse non JSON reçue sur {path}") from None
-                except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+                except (aiohttp.ClientError, TimeoutError) as err:
                     raise TC20EError(f"Erreur réseau sur {path} : {err}") from err
 
                 if not isinstance(data, dict) or (

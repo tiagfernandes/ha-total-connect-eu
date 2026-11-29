@@ -3,11 +3,10 @@
     "step": {
       "user": {
         "title": "Total Connect 2.0E",
-        "description": "Identifiants du portail tc20e.total-connect.eu. Le code est facultatif : il sera demandé dans Home Assistant pour désarmer (le portail n'en exige pas).",
+        "description": "Identifiants du portail tc20e.total-connect.eu.",
         "data": {
           "username": "Identifiant",
-          "password": "Mot de passe",
-          "alarm_code": "Code de désarmement (Home Assistant)"
+          "password": "Mot de passe"
         }
       },
       "reauth_confirm": {

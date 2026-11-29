@@ -53,3 +53,17 @@ async def async_unload_entry(hass: HomeAssistant, entry: TC20EConfigEntry) -> bo
         except TC20EError as err:
             _LOGGER.warning("Déconnexion Total Connect impossible : %s", err)
     return unloaded
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Supprime le code de désarmement stocké par les anciennes versions."""
+    if entry.version != 1:
+        _LOGGER.error("Version de configuration non prise en charge : %s", entry.version)
+        return False
+
+    hass.config_entries.async_update_entry(
+        entry,
+        data={key: value for key, value in entry.data.items() if key != "alarm_code"},
+        version=2,
+    )
+    return True

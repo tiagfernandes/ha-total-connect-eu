@@ -9,8 +9,6 @@ DOMAIN = "total_connect_eu"
 BASE_URL = "https://tc20e.total-connect.eu"
 API_PATH = "/applicationservice/domoweb/panel/commands"
 
-CONF_ALARM_CODE = "alarm_code"
-
 # Format de l'en-tête Basic observé : identifiant:motdepasse:<a>:<b>
 # <a> semble être l'index de langue du portail (2 = fr), <b> est inconnu.
 LOGIN_LANG_INDEX = "2"

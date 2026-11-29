@@ -1,4 +1,4 @@
-"""Configuration par l'interface (identifiants du portail + code de désarmement HA)."""
+"""Configuration par l'interface avec les identifiants du portail."""
 
 from __future__ import annotations
 
@@ -17,14 +17,14 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import TC20EAuthError, TC20EClient, TC20EError
-from .const import CONF_ALARM_CODE, DOMAIN
+from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 _PASSWORD = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 class TC20EConfigFlow(ConfigFlow, domain=DOMAIN):
-    VERSION = 1
+    VERSION = 2
 
     async def _check(self, username: str, password: str) -> str | None:
         client = TC20EClient(async_create_clientsession(self.hass), username, password)
@@ -66,7 +66,6 @@ class TC20EConfigFlow(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_USERNAME): str,
                 vol.Required(CONF_PASSWORD): _PASSWORD,
-                vol.Optional(CONF_ALARM_CODE, default=""): _PASSWORD,
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -74,6 +73,7 @@ class TC20EConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_reauth(
         self, entry_data: Mapping[str, Any]
     ) -> ConfigFlowResult:
+        del entry_data
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(

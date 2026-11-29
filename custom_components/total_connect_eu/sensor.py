@@ -22,6 +22,7 @@ from .coordinator import TC20ECoordinator
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
+    del hass
     coordinator: TC20ECoordinator = entry.runtime_data
     entities: list[SensorEntity] = [TC20ELastEventSensor(coordinator, entry)]
     # Les détecteurs découverts au démarrage uniquement (rechargez l'intégration pour en ajouter)

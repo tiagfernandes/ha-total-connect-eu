@@ -3,11 +3,10 @@
     "step": {
       "user": {
         "title": "Total Connect 2.0E",
-        "description": "Portal credentials. The code is optional: Home Assistant will ask for it to disarm (the portal does not require one).",
+        "description": "Portal credentials for tc20e.total-connect.eu.",
         "data": {
           "username": "Username",
-          "password": "Password",
-          "alarm_code": "Disarm code (Home Assistant)"
+          "password": "Password"
         }
       },
       "reauth_confirm": {

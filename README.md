@@ -4,7 +4,7 @@ Intégration **non officielle** pour les centrales Resideo / Honeywell pilotées
 `tc20e.total-connect.eu` (ex. Sucre Box / Total Connect Box). Elle reproduit les appels du portail web.
 
 ## Fonctions
-- Alarme : désarmé / armé total / armé partiel (code de désarmement protégé côté Home Assistant)
+- Alarme : désarmé / armé total / armé partiel (le portail ne demande pas de code pour désarmer)
 - Température des détecteurs (relue toutes les 15 min)
 - Dernier événement du journal
 
