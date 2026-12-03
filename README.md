@@ -7,6 +7,7 @@ Intégration **non officielle** pour les centrales Resideo / Honeywell pilotées
 - Alarme : désarmé / armé total / armé partiel (le portail ne demande pas de code pour désarmer)
 - Température des détecteurs (relue toutes les 15 min)
 - Dernier événement du journal
+- Déconnexion propre du portail lors de l'arrêt de Home Assistant
 
 ## Matériel testé
 L'intégration a été testée avec une alarme **Le Sucre** fournie par **Nexhome** et connectée au portail Total Connect EU. Les essais ont confirmé la lecture de l'état de l'alarme, son armement depuis Home Assistant et la récupération de la température du détecteur infrarouge. Cette mention décrit uniquement le matériel utilisé pour les essais et n'implique pas de partenariat ou de prise en charge officielle par Nexhome.

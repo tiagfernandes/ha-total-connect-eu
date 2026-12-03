@@ -6,8 +6,13 @@ import logging
 from datetime import datetime
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.const import (
+    CONF_PASSWORD,
+    CONF_USERNAME,
+    EVENT_HOMEASSISTANT_STOP,
+    Platform,
+)
+from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.event import async_track_time_interval
 
@@ -41,6 +46,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: TC20EConfigEntry) -> boo
         hass, async_keep_alive, KEEPALIVE_INTERVAL
     )
     entry.async_on_unload(cancel_keep_alive)
+
+    async def async_logout_on_stop(_: Event) -> None:
+        try:
+            await client.async_logout()
+        except TC20EError as err:
+            _LOGGER.warning("Déconnexion Total Connect impossible : %s", err)
+
+    entry.async_on_unload(
+        hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, async_logout_on_stop)
+    )
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
