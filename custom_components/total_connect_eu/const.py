@@ -16,6 +16,8 @@ LOGIN_EXTRA = "0"
 
 REQUEST_TIMEOUT = 20
 KEEPALIVE_INTERVAL = timedelta(seconds=30)
+AUTH_RETRY_ATTEMPTS = 3
+AUTH_RETRY_INTERVAL = timedelta(minutes=5)
 SCAN_INTERVAL = timedelta(seconds=60)
 # Délai laissé à la centrale pour exécuter un ordre avant de relire son état
 SETTLE_DELAY = 5
