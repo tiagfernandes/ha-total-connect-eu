@@ -18,8 +18,6 @@ from yarl import URL
 
 from .const import (
     API_PATH,
-    AUTH_RETRY_ATTEMPTS,
-    AUTH_RETRY_INTERVAL,
     BASE_URL,
     COMMAND_POLL_INTERVAL,
     COMMAND_STATUS_COMPLETED,
@@ -236,99 +234,76 @@ class TC20EClient:
         """
         url = f"{BASE_URL}{path}"
         async with self._lock:
-            for auth_attempt in range(AUTH_RETRY_ATTEMPTS):
+            for _ in (1, 2):
+                if not self._logged_in:
+                    await self.async_login()
+                if self._session_token is None:
+                    self._logged_in = False
+                    raise TC20EAuthError("Jeton de session absent")
                 try:
-                    for _ in (1, 2):
-                        if not self._logged_in:
-                            await self.async_login()
-                        if self._session_token is None:
-                            self._logged_in = False
-                            raise TC20EAuthError("Jeton de session absent")
-                        try:
-                            payload = (
-                                json.dumps(json_data, separators=(",", ":"))
-                                if json_data is not None
-                                else None
+                    payload = (
+                        json.dumps(json_data, separators=(",", ":"))
+                        if json_data is not None
+                        else None
+                    )
+                    async with self._session.request(
+                        method,
+                        url,
+                        params=params,
+                        data=payload,
+                        headers={
+                            **self._headers(),
+                            "Content-Type": "application/json; charset=UTF-8",
+                            "Origin": BASE_URL,
+                            "Referer": f"{BASE_URL}/go/home",
+                            "Cache-Control": "no-cache",
+                            "Pragma": "no-cache",
+                            "x-session-token": self._session_token,
+                        },
+                        timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
+                    ) as resp:
+                        if resp.status in (401, 403, 406):
+                            _LOGGER.debug(
+                                "HTTP %s sur %s ; reconnexion nécessaire",
+                                resp.status,
+                                path,
                             )
-                            async with self._session.request(
-                                method,
-                                url,
-                                params=params,
-                                data=payload,
-                                headers={
-                                    **self._headers(),
-                                    "Content-Type": "application/json; charset=UTF-8",
-                                    "Origin": BASE_URL,
-                                    "Referer": f"{BASE_URL}/go/home",
-                                    "Cache-Control": "no-cache",
-                                    "Pragma": "no-cache",
-                                    "x-session-token": self._session_token,
-                                },
-                                timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
-                            ) as resp:
-                                if resp.status in (401, 403, 406):
-                                    _LOGGER.debug(
-                                        "HTTP %s sur %s ; reconnexion nécessaire",
-                                        resp.status,
-                                        path,
-                                    )
-                                    self._logged_in = False
-                                    continue
-                                if resp.status >= 400:
-                                    cookie_names = tuple(
-                                        self._session.cookie_jar.filter_cookies(url)
-                                    )
-                                    _LOGGER.debug(
-                                        "HTTP %s sur %s (Content-Type %s, cookies %s)",
-                                        resp.status,
-                                        path,
-                                        resp.headers.get("Content-Type", "absent"),
-                                        cookie_names,
-                                    )
-                                    raise TC20EError(f"HTTP {resp.status} sur {path}")
-                                data = await resp.json(content_type=None)
-                        except ValueError:
-                            raise TC20EError(
-                                f"Réponse non JSON reçue sur {path}"
-                            ) from None
-                        except (aiohttp.ClientError, TimeoutError) as err:
-                            raise TC20EError(
-                                f"Erreur réseau sur {path} : {err}"
-                            ) from err
-
-                        if not isinstance(data, dict) or (
-                            expect is not None and expect not in data
-                        ):
-                            keys = (
-                                tuple(data)
-                                if isinstance(data, dict)
-                                else type(data).__name__
+                            self._logged_in = False
+                            continue
+                        if resp.status >= 400:
+                            cookie_names = tuple(
+                                self._session.cookie_jar.filter_cookies(url)
                             )
                             _LOGGER.debug(
-                                "Réponse inattendue sur %s (HTTP %s, Content-Type %s, contenu %s)",
-                                path,
+                                "HTTP %s sur %s (Content-Type %s, cookies %s)",
                                 resp.status,
+                                path,
                                 resp.headers.get("Content-Type", "absent"),
-                                keys,
+                                cookie_names,
                             )
-                            raise TC20EError(
-                                f"Réponse inattendue sur {path} (clés {keys})"
-                            )
-                        return data
-                    raise TC20EAuthError(
-                        "Session refusée par le portail, même après reconnexion"
+                            raise TC20EError(f"HTTP {resp.status} sur {path}")
+                        data = await resp.json(content_type=None)
+                except ValueError:
+                    raise TC20EError(f"Réponse non JSON reçue sur {path}") from None
+                except (aiohttp.ClientError, TimeoutError) as err:
+                    raise TC20EError(f"Erreur réseau sur {path} : {err}") from err
+
+                if not isinstance(data, dict) or (
+                    expect is not None and expect not in data
+                ):
+                    keys = (
+                        tuple(data) if isinstance(data, dict) else type(data).__name__
                     )
-                except TC20EAuthError:
-                    if auth_attempt + 1 == AUTH_RETRY_ATTEMPTS:
-                        raise
-                    _LOGGER.warning(
-                        "Authentification Total Connect refusée ; nouvel essai dans %s secondes (%s/%s)",
-                        int(AUTH_RETRY_INTERVAL.total_seconds()),
-                        auth_attempt + 1,
-                        AUTH_RETRY_ATTEMPTS,
+                    _LOGGER.debug(
+                        "Réponse inattendue sur %s (HTTP %s, Content-Type %s, contenu %s)",
+                        path,
+                        resp.status,
+                        resp.headers.get("Content-Type", "absent"),
+                        keys,
                     )
-                    await asyncio.sleep(AUTH_RETRY_INTERVAL.total_seconds())
-        raise TC20EAuthError("Session refusée après plusieurs tentatives")
+                    raise TC20EError(f"Réponse inattendue sur {path} (clés {keys})")
+                return data
+        raise TC20EAuthError("Session refusée par le portail, même après reconnexion")
 
     async def _command(
         self, name: str, key: str = "", value: str = ""
